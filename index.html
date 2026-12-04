@@ -1,154 +1,311 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-    <meta charset="UTF-8" />
-    <title>Nuffield Health Support</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f3f8f6;
-        }
-
-        header {
-            background: #2a6f55;
-            padding: 20px;
-            text-align: center;
-            color: white;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 40px;
-        }
-
-        .hero img {
-            width: 120px;
-            margin-bottom: 20px;
-        }
-
-        .info-box {
-            max-width: 700px;
-            background: white;
-            padding: 20px;
-            margin: 0 auto;
-            border-radius: 10px;
-            text-align: center;
-            font-size: 18px;
-            color: #444;
-            box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
-        }
-		.conversationState {
-    		background-color: rgba(128, 128, 128, 0.5) !important;
-  		}
-    </style>
+<title>Page Title</title>
 </head>
-
 <body>
 
-    <header>
-        Nuffield Health • Production
-    </header>
+<h1>This is a Heading</h1>
+<p>This is a paragraph.</p>
+<style>
+.chat-button {
+    padding: 14px 28px;
+    background: #085482;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    outline: none;
+    box-shadow: 0 0 0 0px transparent;
+    position: fixed;
+    bottom: clamp(16px, 2vw, 28px);
+    right: clamp(16px, 2vw, 28px);
+    overflow: hidden;
+    z-index: 99999;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+}
 
-    <div class="hero">
-        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Hospital Icon">
-        <div class="info-box">
-            Welcome to Nuffield Health Support.
-            <br /><br />
-            You can use the chat button (bottom-right) to ask questions or book an appointment.
-            <br /><br />
-            Our support bot will assist you shortly.
-        </div>
-    </div>
-<script type='text/javascript'>
+.chat-button:hover {
+  background: #06476F;
+}
+
+.chat-button:active {
+  background: #043754;
+}
+
+/* Focus ring - always show on focus, not just keyboard */
+.chat-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #0062D3;
+}
+
+.chat-icon {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.chat-text {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .chat-button {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 68px;
+    height: 68px;
+    min-height: 68px;
+    padding: 0;
+    border-radius: 50%;
+    gap: 0;
+    z-index: 9999;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chat-text {
+    display: none;
+  }
+
+  .chat-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+#embeddedMessagingConversationButton,
+.embeddedMessagingConversationButtonWrapper {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+#embeddedMessagingFrame.isMinimized {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.hero-chat-now {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.agentforce-chat-now-link {
+  text-decoration: none;
+  cursor: pointer;
+  font-family: "Poppins SemiBold";
+}
+
+  .contact-us__intro-webchat {
+    display: flex;
+    padding-top: 20px;
+  }
+
+  .contact-us__intro-webchat-text {
+    padding-left: 15px;
+}
+
+  .hero-webchat-text{
+    margin: 11px 0!important;
+  }
+</style>
+<a href="#" class="chat-button" aria-label="Chat now" id="agentforce-chatbot">
+  <span class="chat-icon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.3999 2.3999V16.7999H5.3999V20.6999C5.3999 20.9999 5.5799 21.2399 5.8199 21.3599C5.8799 21.4199 5.9999 21.4199 6.1199 21.4199C6.2999 21.4199 6.4799 21.3599 6.5999 21.2399L11.0399 16.7999H21.5999V2.3999H2.3999ZM20.3999 15.5999H10.5599L6.5999 19.5599V15.5999H3.5999V3.5999H20.3999V15.5999ZM11.9999 11.0399L11.1599 10.1999L11.9999 9.3599L12.8399 10.1999L11.9999 11.0399ZM14.9999 11.0399L14.1599 10.1999L14.9999 9.3599L15.8399 10.1999L14.9999 11.0399ZM8.8799 11.0399L8.0399 10.1999L8.8799 9.3599L9.7199 10.1999L8.8799 11.0399Z" fill="white"/>
+</svg>
+
+  </span>
+  <span class="chat-text">Chat now</span>
+</a>
+<script>
+setTimeout(function() {
+var backToTop = document.querySelector('.back-to-top.js-back-to-top');
+if (backToTop) {
+    backToTop.style.display = 'none';
+}
+}, 500);
+
+
+function agentforceClick() {
+    var agentforceBtn = document.querySelector('#agentforce-chatbot');
+    if (agentforceBtn) {
+agentforceBtn.click();
+    }
+}
+var url = window.location.href;
+
+if (url.includes('hospitals')) {
+var phoneNumber = document.querySelector('.cta-call.js-cta-call');
+var heroChatnow = document.createElement('div');
+  if (phoneNumber) {
+    heroChatnow.classList.add('hero-chat-now');
+heroChatnow.innerHTML = '<span class="chat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.3999 2.3999V16.7999H5.3999V20.6999C5.3999 20.9999 5.5799 21.2399 5.8199 21.3599C5.8799 21.4199 5.9999 21.4199 6.1199 21.4199C6.2999 21.4199 6.4799 21.3599 6.5999 21.2399L11.0399 16.7999H21.5999V2.3999H2.3999ZM20.3999 15.5999H10.5599L6.5999 19.5599V15.5999H3.5999V3.5999H20.3999V15.5999ZM11.9999 11.0399L11.1599 10.1999L11.9999 9.3599L12.8399 10.1999L11.9999 11.0399ZM14.9999 11.0399L14.1599 10.1999L14.9999 9.3599L15.8399 10.1999L14.9999 11.0399ZM8.8799 11.0399L8.0399 10.1999L8.8799 9.3599L9.7199 10.1999L8.8799 11.0399Z" fill="white"/></svg></span> <p class="hero-webchat-text"><a onClick="agentforceClick()" class="agentforce-chat-now-link">Chat now</a> for instant help</p>';
+phoneNumber.append(heroChatnow);
+  }
+setTimeout(function() {
+var element = document.querySelector('.contact-us__intro-phone');
+var webformChatnow = document.createElement('div');
+var wrapper = document.createElement('div');
+  if (element){
+    webformChatnow.classList.add('contact-us__intro-webchat');
+webformChatnow.innerHTML = '<span class="chat-icon"><svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.3999 2.3999V16.7999H5.3999V20.6999C5.3999 20.9999 5.5799 21.2399 5.8199 21.3599C5.8799 21.4199 5.9999 21.4199 6.1199 21.4199C6.2999 21.4199 6.4799 21.3599 6.5999 21.2399L11.0399 16.7999H21.5999V2.3999H2.3999ZM20.3999 15.5999H10.5599L6.5999 19.5599V15.5999H3.5999V3.5999H20.3999V15.5999ZM11.9999 11.0399L11.1599 10.1999L11.9999 9.3599L12.8399 10.1999L11.9999 11.0399ZM14.9999 11.0399L14.1599 10.1999L14.9999 9.3599L15.8399 10.1999L14.9999 11.0399ZM8.8799 11.0399L8.0399 10.1999L8.8799 9.3599L9.7199 10.1999L8.8799 11.0399Z" fill="white"/></svg></span> <p class="contact-us__intro-webchat-text"><a onClick="agentforceClick()" class="agentforce-chat-now-link">Chat now</a> for instant help</p>'
+wrapper.className = 'contact-us__intro-wrapper';
+element.parentNode.insertBefore(wrapper, element);
+wrapper.appendChild(element);
+wrapper.appendChild(webformChatnow);
+  }
+}, 500);
+
+}
+
+
+(function () {
+
+    // 1. Show / Hide custom button
+    function showCustomBtn() {
+        var btn = document.querySelector('.chat-button');
+        if (btn) {
+            btn.style.display = 'inline-flex';
+        }
+    }
+
+    function hideCustomBtn() {
+        var btn = document.querySelector('.chat-button');
+        if (btn) {
+            btn.style.display = 'none';
+        }
+    }
+
+    // 2. Hide button immediately on load until Salesforce is ready
+    var chatBtn = document.querySelector('.chat-button');
+    if (chatBtn) {
+        chatBtn.style.display = 'none';
+
+        // 3. Button click event
+        chatBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            openEmbeddedChat();
+        });
+    }
+
+    // 4. Embedded Messaging window event listeners
+    window.addEventListener('onEmbeddedMessagingWindowMinimized', showCustomBtn);
+    window.addEventListener('onEmbeddedMessagingWindowClosed', showCustomBtn);
+    window.addEventListener('onEmbeddedMessagingWindowMaximized', hideCustomBtn);
+
+    // 5. Show custom button only when Salesforce is fully ready
+    window.addEventListener('onEmbeddedMessagingReady', showCustomBtn);
+
+    // 6. Open chat
+    function openEmbeddedChat() {
+        embeddedservice_bootstrap.utilAPI.launchChat();
+        hideCustomBtn();
+    }
+
+    // 7. CXone chat initialisation
     function startCxoneChat(firstName, transcriptId, skillId) {
         (function (n, u) {
-            window.CXoneDfo = n,
-                window[n] = window[n] || function () { (window[n].q = window[n].q || []).push(arguments) }, window[n].u = u,
-                e = document.createElement("script"), e.type = "module", e.src = u + "?" + Math.round(Date.now() / 1e3 / 3600),
-                document.head.appendChild(e)
+            window.CXoneDfo = n;
+            window[n] = window[n] || function () {
+                (window[n].q = window[n].q || []).push(arguments);
+            };
+            window[n].u = u;
+
+            var e = document.createElement("script");
+            e.type = "module";
+            e.src = u + "?" + Math.round(Date.now() / 1e3 / 3600);
+            document.head.appendChild(e);
         })('cxone', 'https://web-modules-de-uk1.niceincontact.com/loader/1/loader.js');
 
         cxone('init', '1152');
-        cxone('chat', 'init', 1152, 'chat_77cdeb00-0c80-41cb-874b-0e7df1067e0c'); //CXOne LIVE CHAT Channel ID use CHAT for Digital and GUIDE for GUIDE..
-        // Set Customer's name
+        cxone('chat', 'init', 1152, 'chat_77cdeb00-0c80-41cb-874b-0e7df1067e0c');
         cxone('chat', 'setCustomerName', firstName);
-        
-        // Set Custom Fields
-        cxone('chat', 'setCustomField', 'nuffskill', skillId); //Can be Offline / General / Cancellations
-        cxone('chat', 'setCustomField', 'sfticketid', transcriptId); //salesforce case ID
-        cxone('chat', 'setCustomField', 'sftranscriptid', transcriptId); //NOT USED
+        cxone('chat', 'setCustomField', 'nuffskill', skillId);
+        cxone('chat', 'setCustomField', 'sfticketid', transcriptId);
+        cxone('chat', 'setCustomField', 'sftranscriptid', transcriptId);
         cxone('chat', 'sendFirstMessageAutomatically', 'Welcome to Nuffield Support. How can I help you?');
-        cxone('chat', 'setCustomCss', '[data-selector-item="START_NEW_CHAT"] {display: none !important;};'); 
-
-        cxone('chat', 'chat', 'hideSystemMessages');
+        cxone('chat', 'setCustomCss', '[data-selector-item="START_NEW_CHAT"] {display: none !important;};');
+        cxone('chat', 'hideSystemMessages');
         cxone('chat', 'hideSendTranscript');
         cxone('chat', 'enableChatAlwaysOnline');
         cxone('chat', 'hidePreSurvey');
         cxone('chat', 'openChatWindow');
-
         cxone('chat', 'autoStartSession');
-
     }
 
+    // 8. Get skill ID based on message content
     function getSkillId(messageText) {
-        const text = messageText.toLowerCase();
+        var text = messageText.toLowerCase();
 
-        if (text.includes('appointment cancellation')) {
+        if (text.indexOf('appointment cancellation') !== -1) {
             return '31531982';
         }
 
-        if (text.includes('appointment booking')) {
+        if (text.indexOf('appointment booking') !== -1) {
             return '29204808';
         }
 
         return '29204809';
     }
 
-
+    // 9. Salesforce Embedded Messaging init
     function initEmbeddedMessaging() {
-        let firstName = "";
-        let transcriptId = "";
-        let caseNumber = "";
-        let SkillId = "";
+        var firstName = "";
+        var transcriptId = "";
+        var skillId = "";
+
         try {
-            embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+            embeddedservice_bootstrap.settings.language = 'en_US';
 
-            // This event listner is triggered when the pre-chat form is submitted
-            // window.addEventListener("onEmbeddedMessagingPreChatSubmitted", ({ detail }) => {
-            //     const { _firstName } = detail.prechatSubmitFields;
-            //     firstName = _firstName;;
 
-            // });
+            var IDLE_TIME = 5 * 60 * 1000;
+            var idleTimer = null;
 
-            const IDLE_TIME =  5 * 60 * 1000; // 5 minutes
-            let idleTimer = null;
-
-            // This event listner is triggered when a message is sent in the chat
-            window.addEventListener("onEmbeddedMessageSent", (event) => {
+            window.addEventListener("onEmbeddedMessageSent", function (event) {
 
                 clearTimeout(idleTimer);
 
-                idleTimer = setTimeout(() => {
+                idleTimer = setTimeout(function () {
                     embeddedservice_bootstrap.userVerificationAPI.clearSession(true);
                 }, IDLE_TIME);
 
-                const payload = JSON.parse(event.detail.conversationEntry.entryPayload);
+                var payload = JSON.parse(event.detail.conversationEntry.entryPayload);
+                var messageText = "";
 
-                //Extract text
-                const messageText = payload.abstractMessage?.staticContent?.text;
+                if (payload.abstractMessage &&
+                    payload.abstractMessage.staticContent &&
+                    payload.abstractMessage.staticContent.text) {
+                    messageText = payload.abstractMessage.staticContent.text;
+                }
 
-                // Fetching transcript id
-               if (!transcriptId && messageText && messageText.toLowerCase().includes("your chat id")) {
-    				const match = messageText.match(/Your chat ID is\s*([A-Za-z0-9-]+)/i);
-    				if (match && match[1]) {
-        				transcriptId = match[1].trim();
-    				}
-				}
+                if (!transcriptId &&
+                    messageText &&
+                    messageText.toLowerCase().indexOf("your chat id") !== -1) {
+
+                    var match = messageText.match(/Your chat ID is\s*([A-Za-z0-9-]+)/i);
+
+                    if (match && match[1]) {
+                        transcriptId = match[1].trim();
+                    }
+                }
+
+                if (messageText.indexOf('Transferring the chat to a support executive') !== -1) {
+                    skillId = getSkillId(messageText);
+
+                    startCxoneChat(firstName, transcriptId, skillId);
+
+                    setTimeout(function () {
+                        embeddedservice_bootstrap.userVerificationAPI.clearSession(true);
+                    }, 4000);
+                }
 
                 // Fetching Customer Name
                 if (messageText && messageText.includes("I'm your Nuffield Health virtual assistant.")) {
@@ -159,19 +316,9 @@
                         console.log('Customer Name:', firstName);
                     }
                 }
-
-                if (messageText.includes('Transferring the chat to the customer service team')) {
-                    skillId = getSkillId(messageText);
-                    startCxoneChat(firstName, transcriptId, skillId);
-                    // Hide the embedded messaging window after 4 seconds);
-                    setTimeout(() => {
-                        embeddedservice_bootstrap.userVerificationAPI.clearSession(true)
-                    }, 4000);
-
-                }
-
             });
-          	embeddedservice_bootstrap.init(
+
+             embeddedservice_bootstrap.init(
 				'00DUE000008zjMz',
 				'Agentforce_Customer_Support',
 				'https://nuffieldhealth-crm--mintdev.sandbox.my.site.com/ESWAgentforceCustomerSu1777529445343',
@@ -179,10 +326,20 @@
 					scrt2URL: 'https://nuffieldhealth-crm--mintdev.sandbox.my.salesforce-scrt.com'
 				}
 			);
+
         } catch (err) {
             console.error('Error loading Embedded Messaging: ', err);
         }
-    };
+    }
+
+    // 10. Load Salesforce bootstrap script & kick off init
+    var sfScript = document.createElement('script');
+    sfScript.type = 'text/javascript';
+    sfScript.src = 'https://nuffieldhealth-crm--mintdev.sandbox.my.site.com/ESWAgentforceCustomerSu1777529445343/assets/js/bootstrap.min.js';
+    sfScript.onload = initEmbeddedMessaging;
+    document.body.appendChild(sfScript);
+
+})();
 </script>
-<script type='text/javascript' src='https://nuffieldhealth-crm--mintdev.sandbox.my.site.com/ESWAgentforceCustomerSu1777529445343/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+</body>
 </html>
